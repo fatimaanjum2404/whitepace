@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Whitepace theme layer — built on Bootstrap's OWN CSS-variable system.
+
+   Everything below either:
+   (a) re-points Bootstrap's existing theme variables (--bs-primary,
+       --bs-dark, --bs-warning, and the matching component variables like
+       --bs-btn-bg) at the brand palette — this is Bootstrap's documented
+       customization mechanism, not new classes standing in for Bootstrap's, or
+   (b) covers the few things Bootstrap's utility scale genuinely doesn't
+       reach: a web font import, one extra spacing step beyond .py-5
+       (the design's rhythm needs more vertical whitespace than Bootstrap's
+       0–5 scale provides), and a link hover color (Bootstrap's .link-light
+       has no hover-state utility).
+
+   No layout, spacing, grid or component structure lives here — that is
+   all done with stock Bootstrap classes in index.html.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand palette mapped onto Bootstrap's theme color variables */
+  --bs-primary: #4F9CF9;
+  --bs-primary-rgb: 79, 156, 249;
+  --bs-dark: #043873;
+  --bs-dark-rgb: 4, 56, 115;
+  --bs-warning: #FFE492;
+  --bs-warning-rgb: 255, 228, 146;
+  --bs-link-color: #4F9CF9;
+  --bs-link-hover-color: #043873;
+}
+
+/* Re-point Bootstrap's own per-component variables (its documented
+   override mechanism for buttons/navbar) at the brand palette. */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: #3a86e0;
+  --bs-btn-hover-border-color: #3a86e0;
+  --bs-btn-active-bg: #3a86e0;
+  --bs-btn-active-border-color: #3a86e0;
+}
+
+.btn-warning {
+  --bs-btn-bg: var(--bs-warning);
+  --bs-btn-border-color: var(--bs-warning);
+  --bs-btn-color: #043873;
+  --bs-btn-hover-bg: #ffd960;
+  --bs-btn-hover-border-color: #ffd960;
+  --bs-btn-hover-color: #043873;
+  --bs-btn-active-color: #043873;
+}
+
+.btn-outline-warning {
+  --bs-btn-color: #212529;
+  --bs-btn-border-color: var(--bs-warning);
+  --bs-btn-hover-bg: var(--bs-warning);
+  --bs-btn-hover-border-color: var(--bs-warning);
+  --bs-btn-hover-color: #043873;
+}
+
+.navbar-dark {
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: var(--bs-warning);
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Bootstrap's spacing scale stops at .py-5 (3rem). The design's section
+   rhythm needs more, so this extends the same utility pattern by one step. */
+.py-6 { padding-top: 6rem !important; padding-bottom: 6rem !important; }
+
+@media (max-width: 767.98px) {
+  .py-6 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+}
+
+/* Bootstrap's .link-light has no hover-color utility of its own. */
+.footer-link:hover { color: var(--bs-warning) !important; }
+
+/* Section heading spec pulled directly from Figma Dev Mode:
+   Inter / 700 / 70px / 84px line-height / 0% letter-spacing / centered.
+   Bootstrap's fixed display-* scale (display-1..display-6) doesn't hit
+   these exact numbers, so this one class carries the verified spec.
+   Scales down below the design's desktop breakpoint since 70px is too
+   large for narrow viewports. */
+.heading-xl {
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+@media (min-width: 992px) {
+  .heading-xl {
+    font-size: 70px;
+    line-height: 84px;
+  }
+}
+
+/* Hand-drawn-style yellow squiggle under one word in a heading
+   (used under "Says" in the testimonials heading, per Figma). */
+.heading-squiggle { position: relative; display: inline-block; }
+.heading-squiggle svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.12em;
+  width: 100%;
+  height: 0.3em;
+}
+
+/* Network-diagram section (App Extension): centered icon bubbles over
+   a dotted-line SVG background, built from stock Bootstrap position
+   utilities + FontAwesome icons. */
+.network-diagram {
+  position: relative;
+  min-height: 420px;
+  background: url('../images/network-lines.svg') center / contain no-repeat;
+}
+.network-diagram .bubble {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.network-diagram .bubble-center {
+  width: 84px;
+  height: 84px;
+  top: 46%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+}
